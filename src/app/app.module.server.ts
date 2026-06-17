@@ -1,12 +1,33 @@
 import { NgModule } from '@angular/core';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { App } from './app';
-import { AppModule } from './app-module';
-import { serverRoutes } from './app.routes.server';
+import { BrowserModule } from '@angular/platform-browser';
+import { ReactiveFormsModule } from '@angular/forms';
+import { StoreModule } from '@ngrx/store';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+import { InicioComponent } from './pages/inicio/inicio.component';
+import { PadreComponent } from './components/padre/padre.component';
+import { FormularioHijoComponent } from './components/formulario-hijo/formulario-hijo.component';
+import { ListadoVotosComponent } from './components/listado-votos/listado-votos.component';
+
+import { votosReducer } from './store/votos.reducer';
 
 @NgModule({
-  imports: [AppModule],
-  providers: [provideServerRendering(withRoutes(serverRoutes))],
-  bootstrap: [App],
+  declarations: [
+    AppComponent,
+    InicioComponent,
+    PadreComponent,
+    FormularioHijoComponent,
+    ListadoVotosComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    ReactiveFormsModule,
+    StoreModule.forRoot({ votos: votosReducer })
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
 })
-export class AppServerModule {}
+export class AppModule { }
